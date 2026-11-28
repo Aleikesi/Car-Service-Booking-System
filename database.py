@@ -1,0 +1,58 @@
+import sqlite3
+
+def save_customer(name, phone):
+
+    connect = sqlite3.connect("car_service.db")
+
+    cursor = connect.cursor()
+
+    cursor.execute("INSERT INTO Customers (name, phone) VALUES (?, ?)", (name, phone))
+
+    connect.commit()
+
+    connect.close()
+
+def get_all_customers():
+
+    connect = sqlite3.connect("car_service.db")
+
+    cursor = connect.cursor()
+    
+    cursor.execute("SELECT * FROM Customers")
+
+    records = cursor.fetchall()
+
+    connect.close()
+
+    return records
+
+def update_customer(customer_id, name, phone):
+
+    connect = sqlite3.connect("car_service.db")
+    
+    cursor = connect.cursor()
+
+    cursor.execute("""UPDATE Customers 
+        SET name = ?, phone = ? 
+        WHERE customer_id = ?""", (name, phone, customer_id))
+
+    connect.commit()
+    
+    connect.close()
+
+def delete_customer(customer_id):
+    
+    connect = sqlite3.connect("car_service.db")
+        
+    cursor = connect.cursor()
+
+    cursor.execute("""DELETE FROM Customers
+        WHERE customer_id = ?""", (customer_id,))
+
+    connect.commit()
+        
+    connect.close()
+
+
+
+    

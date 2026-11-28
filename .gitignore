@@ -1,0 +1,12 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# Local database
+*.db
+
+# Virtual environment
+.venv/
+
+# Old Git installation folder
+Git/

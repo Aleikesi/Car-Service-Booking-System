@@ -54,5 +54,14 @@ def delete_customer(customer_id):
     connect.close()
 
 
+def create_serviceTable():
+    connect = sqlite3.connect("car_service.db)
+    cursor = connect.cursor()
+    cursor.execute("""CREATE TABLE IF NOT EXISTS Services 
+        (service_id INTEGER PRIMARY KEY AUTOINCREMENT, 
+        service_name TEXT NOT NULL,
+        price REAL NOT NULL)""")
+    connect.commit()
+    connect.close()
 
     

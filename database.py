@@ -81,7 +81,9 @@ price) VALUES (?,?)" (price, service_name))
     
     connect.close()
 
-def get_services():
+create_serviceTable()
+
+def get_Services():
 
     connect = sqlite3.connect("car_service.db")
     
@@ -95,9 +97,10 @@ def get_services():
     
     return records 
 
+save_service("Oil Change", 49.99)
+print(get_Services)
 
 
-create_serviceTable()
 
 
     
